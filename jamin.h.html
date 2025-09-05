@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CTF Challenge for You Syatam Sir</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: "Courier New", monospace;
+      color: #00ffcc;
+      background: radial-gradient(circle at center, #000 60%, #001a00 100%);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -1;
+      opacity: 0.7;
+    }
+
+    .content {
+      text-align: center;
+      padding-top: 120px;
+    }
+
+    h1 {
+      text-shadow: 0 0 15px #00ffcc, 0 0 30px #00ffcc;
+      font-size: 2.8rem;
+    }
+
+    p {
+      font-size: 1.2rem;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #ff004c;
+      font-style: italic;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="matrix"></canvas>
+  <div class="content">
+    <h1>🚩 CTF Challenge 🚩</h1>
+    <p>CTF Challenge for You, Syatam Sir</p>
+    <p class="hint">Hint: Sometimes secrets are hidden where people rarely look...</p>
+  </div>
+
+  <!-- Hidden Flag -->
+  <!-- flag{aHR0cHM6Ly9zYWhvb2NoaW5tYXkuZ2l0aHViLmlvL1RlYWNoZXJzRGF5Lw==} -->
+
+  <script>
+    // Smart Matrix Rain Animation
+    const canvas = document.getElementById('matrix');
+    const ctx = canvas.getContext('2d');
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const letters = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = [];
+
+    for (let x = 0; x < columns; x++) {
+      drops[x] = 1;
+    }
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      gradient.addColorStop(0, "#0F0");
+      gradient.addColorStop(1, "#00ffcc");
+      ctx.fillStyle = gradient;
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 40);
+    window.addEventListener("resize", () => {
+      canvas.height = window.innerHeight;
+      canvas.width = window.innerWidth;
+    });
+  </script>
+</body>
+</html>
